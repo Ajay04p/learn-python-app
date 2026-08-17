@@ -1,57 +1,162 @@
-export interface LessonMeta {
-  id: string
-  title: string
-  hook: string
-  available: boolean
-}
+import type { LessonMeta, ModuleMeta } from '../types'
+
+export const modules: ModuleMeta[] = [
+  {
+    id: 'module-1',
+    title: 'Core Python',
+    description: 'The building blocks — variables, logic, functions',
+  },
+  {
+    id: 'module-2',
+    title: 'Working with real data',
+    description: 'CSVs, Excel, pandas — the tools that replace manual Excel work',
+  },
+  {
+    id: 'module-3',
+    title: 'Communicating results',
+    description: 'Turning analysis into something you can show someone',
+  },
+]
 
 export const curriculum: LessonMeta[] = [
   {
     id: 'variables',
-    title: '1. Variables & data types',
+    moduleId: 'module-1',
+    title: 'Variables & data types',
     hook: 'Storing a customer name, order total, region',
+    estimatedMinutes: 12,
     available: true,
   },
   {
+    id: 'operators',
+    moduleId: 'module-1',
+    title: 'Operators & expressions',
+    hook: 'Arithmetic, comparisons, and/or',
+    estimatedMinutes: 10,
+    available: false,
+  },
+  {
     id: 'strings',
-    title: '2. Strings & cleaning text',
+    moduleId: 'module-1',
+    title: 'Strings & cleaning text',
     hook: '"  Bob SMITH  " → "Bob Smith"',
+    estimatedMinutes: 12,
     available: false,
   },
   {
     id: 'lists-dicts',
-    title: '3. Lists & dicts',
+    moduleId: 'module-1',
+    title: 'Lists & dicts',
     hook: 'A spreadsheet row, as code',
+    estimatedMinutes: 15,
     available: false,
   },
   {
     id: 'loops-conditionals',
-    title: '4. Loops & conditionals',
+    moduleId: 'module-1',
+    title: 'Loops & conditionals',
     hook: 'Flag every order over $500',
+    estimatedMinutes: 15,
     available: false,
   },
   {
     id: 'functions',
-    title: '5. Functions',
+    moduleId: 'module-1',
+    title: 'Functions',
     hook: 'A reusable discount calculator',
+    estimatedMinutes: 12,
     available: false,
   },
   {
-    id: 'file-io',
-    title: '6. Reading a CSV',
+    id: 'dates',
+    moduleId: 'module-1',
+    title: 'Working with dates',
+    hook: 'Reporting periods and date math',
+    estimatedMinutes: 10,
+    available: false,
+  },
+  {
+    id: 'error-handling',
+    moduleId: 'module-1',
+    title: 'Error handling',
+    hook: "Don't let one bad row crash everything",
+    estimatedMinutes: 10,
+    available: false,
+  },
+  {
+    id: 'csv',
+    moduleId: 'module-2',
+    title: 'Reading a CSV',
     hook: 'Connecting code to real spreadsheets',
+    estimatedMinutes: 12,
     available: false,
   },
   {
-    id: 'pandas',
-    title: '7. Intro to pandas',
+    id: 'excel',
+    moduleId: 'module-2',
+    title: 'Reading an Excel file',
+    hook: 'Working with .xlsx directly',
+    estimatedMinutes: 10,
+    available: false,
+  },
+  {
+    id: 'pandas-intro',
+    moduleId: 'module-2',
+    title: 'Intro to pandas',
     hook: 'Filter, group, summarize',
+    estimatedMinutes: 18,
+    available: false,
+  },
+  {
+    id: 'joins',
+    moduleId: 'module-2',
+    title: 'Joining tables',
+    hook: 'The VLOOKUP moment',
+    estimatedMinutes: 15,
+    available: false,
+  },
+  {
+    id: 'pivots',
+    moduleId: 'module-2',
+    title: 'Pivot tables',
+    hook: 'Excel pivot tables, in code',
+    estimatedMinutes: 15,
+    available: false,
+  },
+  {
+    id: 'cleaning',
+    moduleId: 'module-2',
+    title: 'Cleaning messy data',
+    hook: 'Missing values, duplicates, wrong types',
+    estimatedMinutes: 15,
+    available: false,
+  },
+  {
+    id: 'writing-output',
+    moduleId: 'module-2',
+    title: 'Writing results back out',
+    hook: 'Save a cleaned table to CSV/Excel',
+    estimatedMinutes: 10,
     available: false,
   },
   {
     id: 'charts',
-    title: '8. Charts',
+    moduleId: 'module-3',
+    title: 'Charts',
     hook: 'Turn code into a report',
+    estimatedMinutes: 15,
+    available: false,
+  },
+  {
+    id: 'capstone',
+    moduleId: 'module-3',
+    title: 'Capstone project',
+    hook: 'Raw data → cleaned → summarized → charted',
+    estimatedMinutes: 30,
     available: false,
   },
 ]
+
+export function lessonsForModule(moduleId: string): LessonMeta[] {
+  return curriculum.filter((l) => l.moduleId === moduleId)
+}

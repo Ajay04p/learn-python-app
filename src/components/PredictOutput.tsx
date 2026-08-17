@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CodeBlock } from './CodeBlock'
 
 interface PredictOutputProps {
   code: string
@@ -14,9 +15,9 @@ export function PredictOutput({ code, options, correctIndex }: PredictOutputProp
       <p className="text-sm font-medium text-neutral-500 dark:text-neutral-400 mb-2">
         What does this print?
       </p>
-      <pre className="rounded-md bg-neutral-950 text-neutral-100 font-mono text-sm p-3 mb-3 overflow-x-auto">
-        {code}
-      </pre>
+      <div className="mb-3">
+        <CodeBlock code={code} />
+      </div>
       <div className="flex flex-col gap-2">
         {options.map((opt, i) => {
           const isSelected = selected === i

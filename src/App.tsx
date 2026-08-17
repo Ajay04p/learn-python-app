@@ -1,35 +1,76 @@
 import { useState } from 'react'
 import { Sidebar } from './components/Sidebar'
 import { Lesson1 } from './lessons/Lesson1'
+import { ModuleQuizView } from './components/ModuleQuizView'
+import { ProgressDashboard } from './components/ProgressDashboard'
+import { StreakWidget } from './components/StreakWidget'
+import { XPBar } from './components/XPBar'
+import { ThemeToggle } from './components/ThemeToggle'
+import { BadgeToast } from './components/BadgeToast'
+import { ProgressProvider } from './lib/progress'
 import { curriculum } from './data/curriculum'
 
 const lessonComponents: Record<string, () => React.ReactElement> = {
   variables: Lesson1,
 }
 
-function App() {
-  const [activeId, setActiveId] = useState('variables')
-  const ActiveLesson = lessonComponents[activeId]
-  const activeMeta = curriculum.find((l) => l.id === activeId)
+function AppShell() {
+  const [view, setView] = useState('variables')
+
+  const activeMeta = curriculum.find((l) => l.id === view)
+  const ActiveLesson = lessonComponents[view]
+  const isModuleQuiz = view.endsWith('-quiz')
 
   return (
     <div className="min-h-screen bg-white dark:bg-neutral-950">
-      <header className="border-b border-neutral-200 dark:border-neutral-700 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <header className="border-b border-neutral-200 dark:border-neutral-700 px-6 py-4 flex items-center justify-between gap-4">
+        <button
+          onClick={() => setView('variables')}
+          className="flex items-center gap-2 shrink-0"
+        >
           <span className="text-xl">🐍</span>
           <span className="font-semibold text-neutral-900 dark:text-neutral-100">PyPath</span>
-        </div>
-        <div className="text-sm text-neutral-500 dark:text-neutral-400">
-          🔥 0-day streak · {activeMeta ? `Lesson: ${activeMeta.title}` : ''}
+        </button>
+        <div className="flex items-center gap-4">
+          <StreakWidget />
+          <XPBar />
+          <button
+            onClick={() => setView('progress')}
+            className={`text-sm font-medium rounded-md px-3 py-1.5 ${
+              view === 'progress'
+                ? 'bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900'
+                : 'border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200'
+            }`}
+          >
+            📊 Progress
+          </button>
+          <ThemeToggle />
         </div>
       </header>
       <div className="flex flex-col md:flex-row">
-        <Sidebar activeId={activeId} onSelect={setActiveId} />
+        <Sidebar activeId={view} onSelect={setView} />
         <main className="flex-1 p-6">
-          {ActiveLesson ? <ActiveLesson /> : <p>Lesson coming soon.</p>}
+          {view === 'progress' ? (
+            <ProgressDashboard />
+          ) : isModuleQuiz ? (
+            <ModuleQuizView moduleId={view.replace('-quiz', '')} />
+          ) : ActiveLesson ? (
+            <ActiveLesson />
+          ) : (
+            <p className="text-neutral-500">{activeMeta ? 'Coming soon.' : 'Select a lesson.'}</p>
+          )}
         </main>
       </div>
+      <BadgeToast />
     </div>
+  )
+}
+
+function App() {
+  return (
+    <ProgressProvider>
+      <AppShell />
+    </ProgressProvider>
   )
 }
 
