@@ -42,6 +42,31 @@ export interface Badge {
   icon: string
 }
 
+export interface LessonContent {
+  id: string
+  title: string
+  intro: string[]
+  tryIt: {
+    description: string
+    code: string
+    packages?: string[]
+  }
+  predict: {
+    description: string
+    code: string
+    options: string[]
+    correctIndex: number
+  }
+  scenario: {
+    description: string
+    initialCode: string
+    expectedOutput: string
+    packages?: string[]
+  }
+  recap: string[]
+  completeXp: number
+}
+
 export interface ProgressState {
   completedLessons: string[]
   checkpointQuizScores: Record<string, number>

@@ -33,7 +33,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Operators & expressions',
     hook: 'Arithmetic, comparisons, and/or',
     estimatedMinutes: 10,
-    available: false,
+    available: true,
   },
   {
     id: 'strings',
@@ -41,7 +41,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Strings & cleaning text',
     hook: '"  Bob SMITH  " → "Bob Smith"',
     estimatedMinutes: 12,
-    available: false,
+    available: true,
   },
   {
     id: 'lists-dicts',
@@ -49,7 +49,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Lists & dicts',
     hook: 'A spreadsheet row, as code',
     estimatedMinutes: 15,
-    available: false,
+    available: true,
   },
   {
     id: 'loops-conditionals',
@@ -57,7 +57,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Loops & conditionals',
     hook: 'Flag every order over $500',
     estimatedMinutes: 15,
-    available: false,
+    available: true,
   },
   {
     id: 'functions',
@@ -65,7 +65,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Functions',
     hook: 'A reusable discount calculator',
     estimatedMinutes: 12,
-    available: false,
+    available: true,
   },
   {
     id: 'dates',
@@ -73,7 +73,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Working with dates',
     hook: 'Reporting periods and date math',
     estimatedMinutes: 10,
-    available: false,
+    available: true,
   },
   {
     id: 'error-handling',
@@ -81,7 +81,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Error handling',
     hook: "Don't let one bad row crash everything",
     estimatedMinutes: 10,
-    available: false,
+    available: true,
   },
   {
     id: 'csv',
@@ -89,7 +89,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Reading a CSV',
     hook: 'Connecting code to real spreadsheets',
     estimatedMinutes: 12,
-    available: false,
+    available: true,
   },
   {
     id: 'excel',
@@ -97,7 +97,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Reading an Excel file',
     hook: 'Working with .xlsx directly',
     estimatedMinutes: 10,
-    available: false,
+    available: true,
   },
   {
     id: 'pandas-intro',
@@ -105,7 +105,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Intro to pandas',
     hook: 'Filter, group, summarize',
     estimatedMinutes: 18,
-    available: false,
+    available: true,
   },
   {
     id: 'joins',
@@ -113,7 +113,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Joining tables',
     hook: 'The VLOOKUP moment',
     estimatedMinutes: 15,
-    available: false,
+    available: true,
   },
   {
     id: 'pivots',
@@ -121,7 +121,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Pivot tables',
     hook: 'Excel pivot tables, in code',
     estimatedMinutes: 15,
-    available: false,
+    available: true,
   },
   {
     id: 'cleaning',
@@ -129,7 +129,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Cleaning messy data',
     hook: 'Missing values, duplicates, wrong types',
     estimatedMinutes: 15,
-    available: false,
+    available: true,
   },
   {
     id: 'writing-output',
@@ -137,7 +137,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Writing results back out',
     hook: 'Save a cleaned table to CSV/Excel',
     estimatedMinutes: 10,
-    available: false,
+    available: true,
   },
   {
     id: 'charts',
@@ -145,7 +145,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Charts',
     hook: 'Turn code into a report',
     estimatedMinutes: 15,
-    available: false,
+    available: true,
   },
   {
     id: 'capstone',
@@ -153,7 +153,7 @@ export const curriculum: LessonMeta[] = [
     title: 'Capstone project',
     hook: 'Raw data → cleaned → summarized → charted',
     estimatedMinutes: 30,
-    available: false,
+    available: true,
   },
 ]
 

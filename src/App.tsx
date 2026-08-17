@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Sidebar } from './components/Sidebar'
-import { Lesson1 } from './lessons/Lesson1'
+import { LessonView } from './components/LessonView'
 import { ModuleQuizView } from './components/ModuleQuizView'
 import { ProgressDashboard } from './components/ProgressDashboard'
 import { StreakWidget } from './components/StreakWidget'
@@ -9,16 +9,15 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { BadgeToast } from './components/BadgeToast'
 import { ProgressProvider } from './lib/progress'
 import { curriculum } from './data/curriculum'
-
-const lessonComponents: Record<string, () => React.ReactElement> = {
-  variables: Lesson1,
-}
+import { lessonContentById } from './data/lessons'
+import { checkpointQuizById } from './data/quizzes'
 
 function AppShell() {
   const [view, setView] = useState('variables')
 
   const activeMeta = curriculum.find((l) => l.id === view)
-  const ActiveLesson = lessonComponents[view]
+  const activeLessonContent = lessonContentById[view]
+  const activeQuiz = checkpointQuizById[view]
   const isModuleQuiz = view.endsWith('-quiz')
 
   return (
@@ -53,9 +52,9 @@ function AppShell() {
           {view === 'progress' ? (
             <ProgressDashboard />
           ) : isModuleQuiz ? (
-            <ModuleQuizView moduleId={view.replace('-quiz', '')} />
-          ) : ActiveLesson ? (
-            <ActiveLesson />
+            <ModuleQuizView key={view} moduleId={view.replace('-quiz', '')} />
+          ) : activeLessonContent && activeQuiz ? (
+            <LessonView key={activeLessonContent.id} content={activeLessonContent} quiz={activeQuiz} />
           ) : (
             <p className="text-neutral-500">{activeMeta ? 'Coming soon.' : 'Select a lesson.'}</p>
           )}

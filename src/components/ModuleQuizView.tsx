@@ -2,15 +2,11 @@ import { useState } from 'react'
 import { Quiz } from './Quiz'
 import { useProgress } from '../lib/progress'
 import { celebrate } from '../lib/celebrate'
-import { module1Quiz } from '../data/quizzes'
-
-const quizzesByModule: Record<string, typeof module1Quiz> = {
-  'module-1': module1Quiz,
-}
+import { moduleQuizById } from '../data/quizzes'
 
 export function ModuleQuizView({ moduleId }: { moduleId: string }) {
   const { recordModuleQuiz, state } = useProgress()
-  const quiz = quizzesByModule[moduleId]
+  const quiz = moduleQuizById[moduleId]
   const [done, setDone] = useState(false)
   const [lastPassed, setLastPassed] = useState(false)
   const [attempt, setAttempt] = useState(0)
